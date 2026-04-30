@@ -24,14 +24,20 @@ FROM store_sales ss
 JOIN store_locations sl
 ON ss.Store_ID = sl.StoreID
 WHERE sl.State = 'New York'
-GROUP BY
-YEAR(ss.Transaction_Date),
-MONTH(ss.Transaction_Date)
-ORDER BY
-sale_year,
-sale_month;
+GROUP BY YEAR(ss.Transaction_Date), MONTH(ss.Transaction_Date)
+ORDER BY sale_year, sale_month;
 -- The month by month revenue is from the months from 2022-2025.
 -- This breakdown shows the change overtime with sales in New York istead the main total. 
 
 -- Comparison of total revenue for New York and the East Region
-SELECT
+SELECT sl.State, SUM(ss.Sale_Amount) AS total_revenue
+FROM store_sales ss
+JOIN store_locations sl 
+ON ss.Store_ID = sl.StoreID
+JOIN management m
+ON sl.State = m.State
+WHERE m.Region = 'East'
+GROUP BY sl.State
+ORDER BY total_revenue DESC;
+-- The comparison shows that New York has highest total revenue in the East Region with 4,330,817.09.
+-- Connecticut total revenue is 2,392,222.44
